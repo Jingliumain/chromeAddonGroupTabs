@@ -12,4 +12,12 @@ document.addEventListener('DOMContentLoaded', () => {
             chrome.runtime.sendMessage({ action: 'ungroup' });
         });
     }
+
+    const shortcutsLink = document.getElementById('shortcutsLink');
+    if (shortcutsLink) {
+        shortcutsLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            chrome.runtime.sendMessage({ action: 'openShortcuts' });
+        });
+    }
 });
