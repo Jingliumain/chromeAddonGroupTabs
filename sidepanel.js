@@ -1,39 +1,15 @@
-// Emojis mapping for common domains
+// Emojis mapping for common domains (only used for display in list if needed, but requested to remove emojis from group title)
+// We will just show domain in the list for now.
+
 const DOMAIN_EMOJIS = {
     'github.com': '💻',
     'google.com': '🔍',
     'youtube.com': '🎥',
-    'twitter.com': '🐦',
-    'x.com': '🐦',
-    'reddit.com': '👽',
-    'amazon.com': '🛒',
-    'amazon.co.jp': '🛒',
-    'gmail.com': '📧',
-    'stackoverflow.com': '📚',
-    'chatgpt.com': '🤖',
-    'notion.so': '📓'
+    // ... (Optional for list UI, but user asked to remove icons from group title. We can keep them in side panel for decoration if desired, or remove.)
 };
 
-const VALID_COLORS = [
-    "grey", "blue", "red", "yellow", "green", "pink", "purple", "cyan", "orange"
-];
-
-function getDomainColor(domain) {
-    let hash = 0;
-    for (let i = 0; i < domain.length; i++) {
-        hash = domain.charCodeAt(i) + ((hash << 5) - hash);
-    }
-    const index = Math.abs(hash) % VALID_COLORS.length;
-    return VALID_COLORS[index];
-}
-
 function getEmoji(domain) {
-    // Check exact match or if domain ends with key
-    for (const [key, emoji] of Object.entries(DOMAIN_EMOJIS)) {
-        if (domain === key || domain.endsWith('.' + key)) {
-            return emoji;
-        }
-    }
+    // Simple fallback
     return '📄';
 }
 
@@ -63,7 +39,8 @@ async function renderTabList() {
 
         const header = document.createElement('div');
         header.className = 'domain-header';
-        header.textContent = `${getEmoji(domain)} ${domain}`;
+        // Display: Domain (count)
+        header.textContent = `${domain} (${domainTabs.length})`;
         groupDiv.appendChild(header);
 
         domainTabs.forEach(tab => {
@@ -94,51 +71,15 @@ async function renderTabList() {
     }
 }
 
-async function groupTabsSmart() {
-    const tabs = await chrome.tabs.query({ currentWindow: true });
-    const groups = {};
-
-    tabs.forEach(tab => {
-        if (!tab.url) return;
-        try {
-            const url = new URL(tab.url);
-            const domain = url.hostname;
-            if (!groups[domain]) groups[domain] = [];
-            groups[domain].push(tab.id);
-        } catch (e) { }
-    });
-
-    for (const [domain, tabIds] of Object.entries(groups)) {
-        // Single tab exclusion
-        if (tabIds.length < 2) continue;
-
-        const groupId = await chrome.tabs.group({ tabIds });
-        const emoji = getEmoji(domain);
-        const color = getDomainColor(domain);
-
-        await chrome.tabGroups.update(groupId, {
-            title: `${emoji} ${domain}`,
-            color: color
-        });
-    }
-}
-
-async function ungroupAll() {
-    const tabs = await chrome.tabs.query({ currentWindow: true });
-    const tabIds = tabs.map(t => t.id);
-    await chrome.tabs.ungroup(tabIds);
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     renderTabList();
 
-    document.getElementById('groupBtn').addEventListener('click', async () => {
-        await groupTabsSmart();
-        renderTabList(); // Re-render logic? Actually Chrome events will trigger re-render
+    document.getElementById('groupBtn').addEventListener('click', () => {
+        chrome.runtime.sendMessage({ action: 'group' });
     });
 
-    document.getElementById('ungroupBtn').addEventListener('click', async () => {
-        await ungroupAll();
+    document.getElementById('ungroupBtn').addEventListener('click', () => {
+        chrome.runtime.sendMessage({ action: 'ungroup' });
     });
 });
 
@@ -147,3 +88,4 @@ chrome.tabs.onUpdated.addListener(renderTabList);
 chrome.tabs.onActivated.addListener(renderTabList);
 chrome.tabs.onRemoved.addListener(renderTabList);
 chrome.tabs.onCreated.addListener(renderTabList);
+chrome.tabGroups.onUpdated.addListener(renderTabList); // Listen to group updates
