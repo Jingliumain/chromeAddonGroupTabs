@@ -5,6 +5,12 @@ body {
   background-color: #f9f9f9;
 }
 
+body.sidepanel-body {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
 .container {
   display: flex;
   flex-direction: column;
@@ -24,6 +30,18 @@ p {
   margin-bottom: 15px;
 }
 
+.button-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding: 10px;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #ddd;
+}
+
 button {
   background-color: #4285f4;
   color: white;
@@ -37,4 +55,66 @@ button {
 
 button:hover {
   background-color: #357abd;
+}
+
+/* Side Panel Specifics */
+.panel-header {
+  text-align: center;
+  /* background-color: #fff; */
+}
+
+.tab-list {
+  padding: 10px;
+}
+
+.domain-group {
+  margin-bottom: 15px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.domain-header {
+  background: #eee;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #555;
+}
+
+.tab-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tab-item:last-child {
+  border-bottom: none;
+}
+
+.tab-item:hover {
+  background-color: #f0f8ff;
+}
+
+.tab-item.active {
+  background-color: #e8f0fe;
+  border-left: 3px solid #4285f4;
+}
+
+.tab-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+}
+
+.tab-title {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
 }

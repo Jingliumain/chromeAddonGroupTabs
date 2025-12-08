@@ -5,7 +5,8 @@
     "description": "Groups tabs by domain automatically.",
     "permissions": [
         "tabs",
-        "tabGroups"
+        "tabGroups",
+        "sidePanel"
     ],
     "action": {
         "default_popup": "popup.html",
@@ -14,6 +15,9 @@
             "48": "icons/icon48.png",
             "128": "icons/icon128.png"
         }
+    },
+    "side_panel": {
+        "default_path": "sidepanel.html"
     },
     "icons": {
         "16": "icons/icon16.png",
