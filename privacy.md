@@ -21,4 +21,4 @@ This extension does not use any third-party analytics, tracking tools, or advert
 
 ## 5. Contact
 If you have any questions about this Privacy Policy, please contact us.
-*   (GitHub Repository Issues page or Developer Email)
+
